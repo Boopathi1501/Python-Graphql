@@ -1,0 +1,29 @@
+# This is our GraphQL schema file.
+# It describes WHAT data exists and WHAT users can do.
+
+# --- STEP 1: Define what a "Book" looks like ---
+
+type Book {
+    id: ID!
+    name:String!
+    published:Boolean
+    title: String!
+    author: String!
+    year: Int!
+}
+
+# --- STEP 2: Define what users can READ (Queries) ---
+
+type Query {
+    books: [Book!]!
+    book(id: ID!): Book
+    bookbyauthor(author:String!):[Book!]!
+    
+}
+
+# --- STEP 3: Define what users can CHANGE (Mutations) ---
+
+type Mutation {
+    add_book(title: String!,published:Boolean, author: String!, year: Int!): Book!
+
+}
